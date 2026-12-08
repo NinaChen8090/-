@@ -1,10 +1,14 @@
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#primary-nav');
+const pageBehindMenu = document.querySelectorAll('body > .skip, body > main, body > footer');
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? '關閉選單' : '選單';
+  menu.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
   nav.toggleAttribute('data-open', open);
+  const root = document.documentElement;
+  root.classList.toggle('menu-lock-scrollbar', open && innerWidth > root.clientWidth);
+  for (const element of pageBehindMenu) element.inert = open;
   document.body.classList.toggle('menu-open', open);
 }
 
@@ -94,6 +98,33 @@ if (cooperationForm) {
     }
   });
   cooperationForm.querySelector('button[type="submit"]').hidden = false;
+}
+
+const projectTabs = document.querySelector('#project-tabs');
+if (projectTabs) {
+  const controls = [...projectTabs.querySelectorAll('button')];
+  const description = document.querySelector('#project-tab-description');
+  const grid = document.querySelector('#project-results .grid-cards');
+  const cards = [...grid.querySelectorAll('[data-project-type]')];
+  const empty = document.querySelector('#project-empty');
+
+  function showCategory(selected) {
+    for (const button of controls) button.setAttribute('aria-pressed', String(button === selected));
+    description.textContent = selected.dataset.description;
+    const category = selected.dataset.category;
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = Boolean(category && card.dataset.projectType !== category);
+      if (!card.hidden) visible++;
+    }
+    grid.dataset.count = visible;
+    grid.hidden = !visible;
+    empty.hidden = Boolean(visible);
+  }
+
+  for (const button of controls) button.addEventListener('click', () => showCategory(button));
+  showCategory(controls[0]);
+  projectTabs.hidden = false;
 }
 
 const filter = document.querySelector('#project-filter');
