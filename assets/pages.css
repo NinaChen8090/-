@@ -103,12 +103,15 @@ figure.page-cover figcaption, .figure-neutral figcaption { margin-top: .45rem; c
 }
 .site-footer::before { background: var(--footer-trim); }
 .site-footer::after { transform: translateY(1.5px); background: var(--footer-fill); }
-.site-footer .footer-nav { display: grid; gap: .2rem; max-width: 100%; }
-.footer-pages, .footer-socials { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: 1.1rem; }
-.footer-socials { border-top: 1px solid #ccb6a5; }
+.footer-identity { display: grid; justify-items: start; gap: .35rem; max-width: 100%; }
+.site-footer .footer-nav { max-width: 100%; }
+.footer-pages { justify-content: flex-end; }
+.footer-socials { column-gap: clamp(.6rem, 1.2vw, 1rem); }
+.footer-socials a { gap: .4rem; }
+.footer-socials img { flex: none; width: 1.125rem; height: 1.125rem; }
 .mobile-contact { display: none; }
 @media (max-width: 60rem) {
-  .footer-pages, .footer-socials { justify-content: flex-start; }
+  .footer-pages { justify-content: flex-start; }
   .preview-header .header-row { display: block; }
   .preview-header .brand { min-height: 3.65rem; }
   .preview-header .site-nav {
