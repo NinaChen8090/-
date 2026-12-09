@@ -10,12 +10,26 @@ function setMenu(open) {
   root.classList.toggle('menu-lock-scrollbar', open && innerWidth > root.clientWidth);
   for (const element of pageBehindMenu) element.inert = open;
   document.body.classList.toggle('menu-open', open);
+  if (!open) {
+    for (const submenu of nav.querySelectorAll('.nav-projects[open]')) submenu.open = false;
+  }
 }
 
 if (menu) {
+  const projectMenus = [...nav.querySelectorAll('.nav-projects')];
   menu.addEventListener('click', () => setMenu(!nav.hasAttribute('data-open')));
+  document.addEventListener('click', event => {
+    for (const submenu of projectMenus) {
+      if (!submenu.contains(event.target)) submenu.open = false;
+    }
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.hasAttribute('data-open')) {
+    if (event.key !== 'Escape') return;
+    const submenu = projectMenus.find(item => item.open && item.contains(document.activeElement));
+    if (submenu) {
+      submenu.open = false;
+      submenu.querySelector('summary').focus();
+    } else if (nav.hasAttribute('data-open')) {
       setMenu(false);
       menu.focus();
     }
@@ -122,8 +136,24 @@ if (projectTabs) {
     empty.hidden = Boolean(visible);
   }
 
-  for (const button of controls) button.addEventListener('click', () => showCategory(button));
-  showCategory(controls[0]);
+  function selectFromUrl() {
+    const category = new URLSearchParams(location.search).get('type');
+    showCategory(controls.find(button => button.dataset.category === category) || controls[0]);
+  }
+
+  for (const button of controls) button.addEventListener('click', () => {
+    showCategory(button);
+    const url = new URL(location.href);
+    if (button.dataset.category) url.searchParams.set('type', button.dataset.category);
+    else url.searchParams.delete('type');
+    try {
+      history.replaceState(null, '', url);
+    } catch {
+      // Some browsers limit history updates for locally opened HTML files.
+    }
+  });
+  window.addEventListener('popstate', selectFromUrl);
+  selectFromUrl();
   projectTabs.hidden = false;
 }
 
