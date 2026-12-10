@@ -36,6 +36,18 @@
   .skip { position: fixed; top: .5rem; left: .5rem; z-index: 3; translate: 0 -160%; }
   .skip:focus { translate: none; }
   .site-header { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .site-header::before {
+    position: absolute;
+    inset-block: 0;
+    left: 44%;
+    z-index: -1;
+    width: min(100%, 42rem);
+    transform: translateX(-50%);
+    background: url("header-floor-plan.jpg") center / 100% auto no-repeat;
+    mask-image: linear-gradient(to right, transparent, #000 16% 84%, transparent);
+    pointer-events: none;
+    content: "";
+  }
   .header-row { min-height: 4.625rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
   .brand { display: inline-flex; align-items: center; gap: .55rem .85rem; text-decoration: none; line-height: 1.35; }
   .brand-logo {
@@ -167,6 +179,7 @@
   }
   @media (max-width: 60rem) {
     .header-row { position: relative; min-height: 4.25rem; flex-wrap: wrap; gap: 0 .7rem; }
+    .site-header::before { left: 62%; width: min(72%, 25rem); }
     .brand { gap: .55rem; }
     .brand-logo { width: 2.625rem; height: 2.625rem; }
     .brand-copy { flex-direction: column; align-items: flex-start; }
